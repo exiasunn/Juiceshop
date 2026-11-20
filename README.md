@@ -1,3 +1,4 @@
 # juiceshop
 
-Attaque, durcissement, re-attaque 
+Exploitation, hardening, retesting
+
