@@ -6,7 +6,7 @@ This document describes the lab as it is **before any hardening**: what runs, wh
 
 The "before" design is intentionally flat and permissive.
 
-![schema](img/01-schema-archi.png)
+![schema](img/01-begin-archi.png)
 
 - The web shop `juice-shop` is published on one address of the Mac so that the attacker VM can reach it. 
 
@@ -166,7 +166,7 @@ curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect 
 
 Even though the design is intentionally permissive, the port declaration has to be specific in the docker-compose.yml. Only using :3000 (0.0.0.0:3000 equivalent) allows all of the network traffic (wifi, LAN, VPN) to access the container which is bad. 127.0.0.1 allows the mac but not the kali machine so the only right choice is to bind to the Host-Only interface address (BIND_IP), which is reachable from the Kali VM but not from the outside.
 
-The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-services` represents what a compagny never wants exposed, but for an attacker compromising the Juice shop is enough to be able to reach it. Nginx returns 403 by default, but the network itself has no segmentation (a misconfigured service would be fully exposed).
+The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-service` represents what a compagny never wants exposed, but for an attacker compromising the Juice shop is enough to be able to reach it. Nginx returns 403 by default, but the network itself has no segmentation (a misconfigured service would be fully exposed).
 
 ## Design decisions
 
@@ -177,7 +177,3 @@ The most critical flaw in this architecture is the absence of segmentation of th
 
 - Single flat network, no reverse proxy, no WAF, no logging: all intentional for the "before" state.
 - The `internal-service` content is fake; no real data is used anywhere in this lab.
-
-## Next
-
-Phase 2 (exploitation): reconnaissance, then the first vulnerabilities, documented in `write-ups/`.
