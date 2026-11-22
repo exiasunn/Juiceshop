@@ -3,7 +3,7 @@ services:
     image: bkimminich/juice-shop:v20.4.0
     container_name: juice-shop
     ports:
-      - "${BIND_IP}:3000:3000"
+      - "${BIND_IP:?BIND_IP must be set in .env}:3000:3000"
     networks: [lab]
 
   internal-service:
