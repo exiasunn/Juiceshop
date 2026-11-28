@@ -74,6 +74,7 @@ I ran these checks to confirm the lab behaves as designed. "Expected" is what th
 | 3 | Kali VM | `nmap -n -p 3000 172.16.27.1` | Port 3000 open | [+] Port 3000 open |
 | 4 | Docker network | `docker run --rm --network docker_lab curlimages/curl -I http://internal-service` | nginx responds (containers can reach each other freely) | [+] `HTTP/1.1 200 OK` |
 | 5 | Mac | `curl --max-time 3 http://127.0.0.1:3000` | Connection refused (Juice Shop is not published on 127.0.0.1) | [+] Failed to connect |
+| 6 | Kali VM | `nmap -n -p 22,80,443,3000,8080 172.16.27.1` | Only 3000 open (baseline for retesting) | [+] Only 3000 open, others closed |
 
 - `172.16.27.1` is the Mac's address on the VMware Host-Only network (`bridge100`). 
 - The Kali VM is at `172.16.27.128` on the same network.
@@ -154,7 +155,7 @@ Host is up (0.00017s latency).
 PORT     STATE SERVICE
 3000/tcp open  ppp
 
-MAC Address: 86:2F:57:B3:3F:46 (Unknown)
+MAC Address: 86:2F:57:B3:3F:64 (Unknown)
 Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
 ```
 
@@ -197,6 +198,27 @@ $ curl --max-time 3 http://127.0.0.1:3000
 curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
 ```
 
+### Check 6 - Only port 3000 open
+
+This is the "before" baseline : after hardening, the same scan should show only the reverse proxy port open.
+
+```
+$ nmap -n -p 22,80,443,3000,8080 172.16.27.1   
+
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-11-28 16:39 +0100
+Nmap scan report for 172.16.27.1
+Host is up (0.00018s latency).
+
+PORT     STATE  SERVICE
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp open   ppp
+8080/tcp closed http-proxy
+MAC Address: 86:2F:57:B3:3F:64 (Unknown)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.13 seconds
+```
 
 ## Observations
 
