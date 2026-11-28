@@ -17,7 +17,6 @@
 .idea/
 
 # ── Kiro (AI assistant config — optional to commit, personal preference) ──────
-# Remove this line if you want to share your steering files with collaborators
 .kiro/
 
 # ── Temporary and OS files ────────────────────────────────────────────────────
