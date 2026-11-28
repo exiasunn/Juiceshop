@@ -204,7 +204,7 @@ Even though the design is intentionally permissive, the port declaration has to 
 
 However, a `BIND_IP` without any safeguard would be risky: if `.env` were missing, the variable would be empty and the host address would disappear from the port mapping (not tested). To avoid this, the compose file uses `${BIND_IP:?BIND_IP must be set in .env}`, which should make Compose stop with an error instead of starting (to be tested by running `docker compose config` without `.env`).
 
-The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-service` represents what a compagny never wants exposed, but for an attacker compromising the Juice shop is enough to be able to reach it. Nginx returned 403 because `internal-service` was still empty (no `index.html` file), but once created, the output is 200 proving that the attacker would in fact reach it. 
+The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-service` represents what a compagny never wants exposed, but for an attacker compromising the Juice shop is enough to be able to reach it. Nginx returns 403 if `internal-service` is still empty (no `index.html` file), but once created, the output is 200 proving that the attacker would in fact reach it. 
 
 ## Design decisions
 
