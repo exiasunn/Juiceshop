@@ -16,9 +16,6 @@
 .vscode/
 .idea/
 
-# ── Kiro (AI assistant config — optional to commit, personal preference) ──────
-.kiro/
-
 # ── Temporary and OS files ────────────────────────────────────────────────────
 *.log
 *.tmp
