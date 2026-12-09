@@ -4,7 +4,7 @@ A personal lab project where I attack a deliberately vulnerable web shop ([OWASP
 
 The scenario: "Juice Ltd" is a small online shop run by a small IT team with no security staff. I play the external attacker, write up each finding like in a pentest report, and later act as the admin who has to fix things.
 
-> Everything runs locally on my own machine. No real system and no real data are involved.
+Everything runs locally on my own machine. No real system and no real data are involved.
 
 ## Status
 
