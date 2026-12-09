@@ -12,11 +12,11 @@
 | Intelligence gathering | [exploitation/00-recon.md](../exploitation/00-recon.md) |
 | Vulnerability analysis, exploitation | [write-ups/](../write-ups/README.md) |
 | Post-exploitation | Assume-breach phase (attacker already inside `juice-shop`) |
-| Reporting | [05-final-report.md](05-final-report.md) |
+| Reporting | Final report (phase 5, not written yet) |
 
 ## Tools
 
-Kali VM (VMware Fusion, Host-Only network), Burp Suite Community, Firefox with FoxyProxy, nmap, curl.
+Kali VM (VMware Fusion, Host-Only network), Burp Suite Community, Firefox with FoxyProxy, nmap, curl, John the Ripper.
 
 ## Workflow for each finding
 

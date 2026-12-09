@@ -35,7 +35,7 @@ Missing (with the OWASP recommended value):
 | `Referrer-Policy: no-referrer` | Limits the information sent to other sites |
 | `X-Permitted-Cross-Domain-Policies: none` | Blocks old plugins (Flash, Acrobat) from reading data |
 
-`Strict-Transport-Security` is not applicable: the application is served over plain HTTP
+`Strict-Transport-Security` is not applicable: the application is served over plain HTTP.
 
 Evidence: `exploitation/evidence/F-02/`
 

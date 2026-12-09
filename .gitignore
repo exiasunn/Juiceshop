@@ -1,22 +1,20 @@
-# ── Local lab configuration ──────────────────────────────────────────────────
-# Contains BIND_IP and any local secrets — never commit
+# Local lab configuration
 .env
 .envrc
 
-# ── macOS ─────────────────────────────────────────────────────────────────────
+# macOS
 .DS_Store
 .AppleDouble
 .LSOverride
 
-# ── Burp Suite ────────────────────────────────────────────────────────────────
-# Project files can contain captured traffic with sensitive data
+# Burp Suite 
 *.burp
 
-# ── Editor / IDE ──────────────────────────────────────────────────────────────
+# Editor/IDE 
 .vscode/
 .idea/
 
-# ── Temporary and OS files ────────────────────────────────────────────────────
+# Temporary and OS files
 *.log
 *.tmp
 *.swp

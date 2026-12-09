@@ -4,7 +4,7 @@
 |---|---|
 | **OWASP Top 10:2025** | A10 Mishandling of Exceptional Conditions |
 | **Attacker** | A1 (anonymous) |
-| **Severity** | TBD |
+| **Severity** | Low |
 | **Where** | `GET /rest/admin` |
 | **Found** | 2026-11-28 |
 

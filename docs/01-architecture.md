@@ -38,7 +38,7 @@ I am choosing the Host-Only network mode on VMware since the attacker is externa
 
 Prerequisites: Docker Desktop, VMware Fusion, a Kali VM.
 
-1. **Starting the Kali VM** before configuring the `.env` to confirm the Host-Only network is active 
+1. **Starting the Kali VM** before configuring the `.env`, to confirm the Host-Only network is active.
 2. **Finding the Mac address on the VMware Host-Only network.**
 
    ```bash
@@ -48,7 +48,7 @@ Prerequisites: Docker Desktop, VMware Fusion, a Kali VM.
    ```bash
    ip addr show eth0
    ```
-3. **Configuring the bind address.** Seting `BIND_IP=172.16.27.1` in `.env`.
+3. **Configuring the bind address.** Copying `docker/.env.example` to `docker/.env` and setting `BIND_IP=172.16.27.1`.
 4. **Checking the configuration, then starting the lab.**
    ```bash
    cd docker
@@ -79,7 +79,7 @@ I ran these checks to confirm the lab behaves as designed. "Expected" is what th
 - `172.16.27.1` is the Mac's address on the VMware Host-Only network (`bridge100`). 
 - The Kali VM is at `172.16.27.128` on the same network.
 
-### Check 1 — Juice Shop reachable from Kali VM
+### Check 1 - Juice Shop reachable from Kali VM
 
 Confirms that the Kali VM can reach Juice Shop over the Host-Only network. 
 
@@ -109,7 +109,7 @@ Juice shop page from Kali on http://172.16.27.1:3000
 ![Juiceshop page from Kali](img/01-juiceshop-page.png)
 
 
-### Check 2 — Internal service not published
+### Check 2 - Internal service not published
 
 Confirms that `internal-service` has no published port: it is only reachable from inside the Docker network.
 
@@ -141,7 +141,7 @@ $ curl --max-time 3 http://172.16.27.1:80
 curl: (7) Failed to connect to 172.16.27.1 port 80 after 0 ms: Couldn't connect to server
 ```
 
-### Check 3 — Port 3000 open on Kali nmap scan
+### Check 3 - Port 3000 open on Kali nmap scan
 
 Confirms that port 3000 is visible from the attacker's perspective. This is what a real external attacker would see first.
 
@@ -159,10 +159,10 @@ MAC Address: 86:2F:57:B3:3F:64 (Unknown)
 Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds
 ```
 
-### Check 4 — Internal service reachable from inside the Docker network
+### Check 4 - Internal service reachable from inside the Docker network
 
 Launches a container (removes it just after) on the `docker_lab` network and tries to reach `internal-service` by name. 
-If the `juice-shop` is compromised by an attacker, the `internal-service` will be directly reachable because of the the flat network.
+If the `juice-shop` is compromised by an attacker, the `internal-service` will be directly reachable because of the flat network.
 
 ```
 $ docker run --rm --network docker_lab curlimages/curl -I http://internal-service/
@@ -188,7 +188,7 @@ id,name,email,city
 ```
 
 
-### Check 5 — Juice Shop not reachable on 127.0.0.1 from the Mac
+### Check 5 - Juice Shop not reachable on 127.0.0.1 from the Mac
 
 Confirms that Juice Shop is not published on the loopback interface. Together with `docker compose ps` (Check 2), which shows the only mapping is `172.16.27.1:3000->3000/tcp`, this shows the app is published on the Host-Only address only, not on all interfaces.
 
@@ -222,11 +222,16 @@ Nmap done: 1 IP address (1 host up) scanned in 0.13 seconds
 
 ## Observations
 
-Even though the design is intentionally permissive, the port declaration has to be specific in the `docker-compose.yml.` Only using `:3000` (`0.0.0.0:3000 equivalent`) allows all of the network traffic (wifi, LAN, VPN) to access the container which is bad. `127.0.0.1` allows the mac but not the kali machine so the only right choice is to bind to the Host-Only interface address (`BIND_IP`), which is reachable from the Kali VM and, by design, not from other networks (not tested from another device).
+Even though the design is intentionally permissive, the port declaration has to be specific in `docker-compose.yml`. Only using `3000:3000` (equivalent to `0.0.0.0:3000`) allows all of the network traffic (wifi, LAN, VPN) to access the container which is bad. `127.0.0.1` allows the mac but not the kali machine so the only right choice is to bind to the Host-Only interface address (`BIND_IP`), which is reachable from the Kali VM and, by design, not from other networks (not tested from another device).
 
-However, a `BIND_IP` without any safeguard would be risky: if `.env` were missing, the variable would be empty and the host address would disappear from the port mapping (not tested). To avoid this, the compose file uses `${BIND_IP:?BIND_IP must be set in .env}`, which should make Compose stop with an error instead of starting (to be tested by running `docker compose config` without `.env`).
+However, a `BIND_IP` without any safeguard would be risky: if `.env` were missing, the variable would be empty and the host address would disappear from the port mapping (not tested). To avoid this, the compose file uses `${BIND_IP:?BIND_IP must be set in .env}`, which makes Compose stop with an error instead of starting. I tested it by renaming `.env` and running `docker compose config`:
 
-The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-service` represents what a compagny never wants exposed, but for an attacker compromising the Juice shop is enough to be able to reach it. Nginx returns 403 if `internal-service` is still empty (no `index.html` file), but once created, the output is 200 proving that the attacker would in fact reach it. 
+```
+$ docker compose config
+error while interpolating services.juice-shop.ports.[]: required variable BIND_IP is missing a value: BIND_IP must be set in .env
+```
+
+The most critical flaw in this architecture is the absence of segmentation of the Docker Network. `internal-service` represents what a company never wants exposed, but an attacker only needs to compromise Juice Shop to reach it. Nginx returns 403 if `internal-service` is still empty (no `index.html` file), but once created, the output is 200 proving that the attacker would in fact reach it. 
 
 ## Design decisions
 

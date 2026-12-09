@@ -7,7 +7,7 @@
 ## Assets
 
 - Customer accounts (emails, password hashes, addresses)
-- Orders and payment data (including credit card numbers, stored in cleartext in some cases)
+- Orders and payment data
 - Admin back-office access
 - Availability of the shop
 
