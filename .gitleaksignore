@@ -1,0 +1,4 @@
+# False positives: MD5 hash of Juice Shop's default admin password (public, intentionally vulnerable lab data, evidence for F-07)
+831f172702665c9e8c89dc00e35d9c3c16e01433:exploitation/evidence/F-07/jwt-payload.txt:generic-api-key:3
+831f172702665c9e8c89dc00e35d9c3c16e01433:write-ups/F-07-weak-password-hash.md:generic-api-key:19
+831f172702665c9e8c89dc00e35d9c3c16e01433:write-ups/F-07-weak-password-hash.md:generic-api-key:34
